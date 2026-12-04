@@ -13,3 +13,6 @@ Dùng cho App Store Connect:
 - Marketing URL: `…/`
 
 Xuất bản bằng Vercel (project `truth-2-page`), tự deploy mỗi khi push lên `main`.
+
+## Sửa nội dung
+Các trang HTML, `assets/style.css` và `assets/site.js` được sinh từ `tools/gen.py`. Sửa script rồi chạy `python3 tools/gen.py`, commit kết quả và push (Vercel tự deploy).
