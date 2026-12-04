@@ -112,6 +112,9 @@ def page(lang,slug,title,desc,body,hero=False):
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#10151a">
 <link rel="alternate" hreflang="{'en' if lang=='vi' else 'vi'}" href="{other_href}">
+<link rel="icon" type="image/png" sizes="32x32" href="{pre}assets/favicon-32.png">
+<link rel="apple-touch-icon" href="{pre}assets/icon-180.png">
+<meta property="og:image" content="https://truth-2-page.vercel.app/assets/icon-180.png">
 <link rel="stylesheet" href="{pre}assets/style.css">
 </head>
 <body>
