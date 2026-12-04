@@ -13,3 +13,5 @@ Dùng cho App Store Connect:
 - Marketing URL: `…/`
 
 Xuất bản bằng GitHub Pages (Settings → Pages → Deploy from branch → `main` / root).
+
+Deployed on Vercel: https://truth-2-page.vercel.app/ (auto-deploys on push to main).
