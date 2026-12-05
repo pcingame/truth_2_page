@@ -1,4 +1,5 @@
-import os, html
+import os, html, json
+BASE='https://truth-2-page.vercel.app/'
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ISSUES='https://github.com/pcingame/truth_2_page/issues'
 MAIL='phuongtdoan2008@gmail.com'
@@ -14,7 +15,7 @@ T={
  updated='Last updated'),
 }
 JS='''(function(d){d.documentElement.classList.add('js');var h=d.querySelector('header.top'),
-els=d.querySelectorAll('.card,.shots figure,.paper,main h2');
+els=d.querySelectorAll('.card,.shots figure,.paper,main h2,.steps li,.cast figure,.tier,.try');
 els.forEach(function(e){e.classList.add('rv')});
 if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')})}else{
 var o=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){var e=x.target,i=[].indexOf.call(e.parentNode.children,e);e.style.transitionDelay=Math.min(i,4)*70+'ms';e.classList.add('in');o.unobserve(e)}})},{threshold:.12});
@@ -74,6 +75,26 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .actions .soon{animation:pulse 2.6s 1.4s ease-in-out infinite}
 h2[id]{scroll-margin-top:76px}
+.shots{grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr))}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:0;margin:18px 0 0}
+.steps li{position:relative;display:flex;flex-direction:column}
+.phone{border:6px solid #05080a;border-radius:30px;overflow:hidden;background:#05080a;box-shadow:0 0 0 1px var(--line),0 16px 34px rgba(0,0,0,.55);aspect-ratio:560/1218}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.steps .n{position:absolute;top:-10px;left:-8px;width:34px;height:34px;border-radius:50%;background:var(--amber);color:#10151a;font-weight:800;display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.6)}
+.steps h3{color:var(--amber);margin:16px 0 4px;font-size:17px}.steps p{margin:0;color:#d6d9de;font-size:15px;line-height:1.6}
+.cast{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:10px}
+.cast figure{margin:0}.cast img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+.cast figcaption{font-size:13px;color:var(--muted);line-height:1.4;margin-top:6px}.cast figcaption b{display:block;color:var(--ink);font-size:15px}
+.try{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:10px;padding:20px 24px;max-width:720px}
+.try h3{margin:0 0 8px;font-size:24px}.try p{margin:0 0 10px}.try .eyebrow{margin-bottom:6px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}
+.tier{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.tier b{display:block;font-size:42px;line-height:1;color:var(--amber)}.tier h3{margin:8px 0 6px}.tier p{margin:0;color:#d6d9de;font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}.cast{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:12px 4px 10px;margin-right:-16px;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}.steps li{flex:0 0 62%;scroll-snap-align:start}.tiers{grid-template-columns:1fr}}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+
 .soon{animation:up .8s .36s forwards,pulse 2.6s 1.4s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(212,180,125,.12)}}
 .card{transition:transform .25s,border-color .25s,box-shadow .25s}
@@ -99,6 +120,9 @@ nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap}
 .hero .wrap>*,.js .rv{opacity:1!important;transform:none!important}}
 '''
 def page(lang,slug,title,desc,body,hero=False):
+    jsonld=''
+    if slug=='index':
+        jsonld='<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@type':'VideoGame','name':T[lang]['name'],'description':desc,'genre':['Mystery','Detective'],'inLanguage':['vi','en'],'gamePlatform':'iOS','applicationCategory':'Game','image':BASE+'assets/og.jpg','url':BASE+('en/' if lang=='en' else '')},ensure_ascii=False)+'</script>'
     t=T[lang]; base='' if lang=='vi' else ''
     pre='../' if lang=='en' else ''
     file={'index':'index.html','support':'support.html','privacy':'privacy.html','terms':'terms.html'}
@@ -120,7 +144,17 @@ def page(lang,slug,title,desc,body,hero=False):
 <link rel="alternate" hreflang="{'en' if lang=='vi' else 'vi'}" href="{other_href}">
 <link rel="icon" type="image/png" sizes="32x32" href="{pre}assets/favicon-32.png">
 <link rel="apple-touch-icon" href="{pre}assets/icon-180.png">
-<meta property="og:image" content="https://truth-2-page.vercel.app/assets/icon-180.png">
+<link rel="canonical" href="{BASE}{'en/' if lang=='en' else ''}{file[slug]}">
+<meta property="og:url" content="{BASE}{'en/' if lang=='en' else ''}{file[slug]}">
+<meta property="og:locale" content="{'vi_VN' if lang=='vi' else 'en_US'}">
+<meta property="og:image" content="{BASE}assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{html.escape(title)}">
+<meta name="twitter:description" content="{html.escape(desc)}">
+<meta name="twitter:image" content="{BASE}assets/og.jpg">
+{jsonld}
 <link rel="stylesheet" href="{pre}assets/style.css">
 </head>
 <body>
@@ -142,40 +176,101 @@ def page(lang,slug,title,desc,body,hero=False):
     open(f'{d}/{file[slug]}','w').write(h)
 
 # ---------------- VIETNAMESE ----------------
-home_vi=f'''
-<section class="hero"><img src="assets/scene-photo-shop.jpg" alt="Tiệm ảnh cũ trong đêm mưa, đèn vàng soi lên bàn làm việc" width="1000" height="667">
-<div class="wrap"><p class="eyebrow">Mỗi chi tiết đều có một câu chuyện</p>
-<h1>Sự Thật Thứ 2</h1>
-<p class="lead">Game điều tra phá án chơi hoàn toàn offline. Khám phá hiện trường, hỏi nhân chứng, nối các manh mối và vạch trần lời khai dối. Đừng tin vào sự thật đầu tiên.</p>
-<ul class="stats"><li><b>43</b> vụ án</li><li><b>Offline</b> không cần mạng</li><li><b>VI · EN</b> hai ngôn ngữ</li><li><b>0</b> tài khoản</li></ul>
-<div class="actions"><a class="btn" href="#screens">Xem hình ảnh</a><a class="btn ghost" href="#how">Cách chơi</a><span class="soon">Sắp ra mắt trên App Store (iPhone)</span></div></div></section>
+
+def home(lang):
+    vi=lang=='vi'; pre='' if vi else '../'
+    L=dict(
+     alt_hero='Tiệm ảnh cũ trong đêm mưa, đèn vàng soi lên bàn làm việc' if vi else 'An old photo studio on a rainy night with a warm lamp over the desk',
+     eyebrow='Mỗi chi tiết đều có một câu chuyện' if vi else 'Every detail has a story',
+     h1='Sự Thật Thứ 2' if vi else 'The Second Truth',
+     lead='Game điều tra phá án chơi hoàn toàn offline. Khám phá hiện trường, hỏi nhân chứng, nối các manh mối và vạch trần lời khai dối. Đừng tin vào sự thật đầu tiên.' if vi else "An offline detective game. Explore the scene, question witnesses, connect clues and break false statements. Don't trust the first truth.",
+     stats=[('43','vụ án'),('Offline','không cần mạng'),('VI · EN','hai ngôn ngữ'),('0','tài khoản')] if vi else [('43','cases'),('Offline','no internet needed'),('VI · EN','two languages'),('0','accounts')],
+     b1='Xem hình ảnh' if vi else 'See the game', b2='Cách chơi' if vi else 'How to play',
+     soon='Sắp ra mắt trên App Store (iPhone)' if vi else 'Coming soon to the App Store (iPhone)',
+     how='Cách phá một vụ án' if vi else 'How to solve a case',
+     steps=[('Khám phá hiện trường','Chạm vào từng vật chứng trong ảnh hiện trường, dùng đèn soi để thấy chi tiết ẩn.','explore','Hiện trường nhà ông Thạch với ba nén hương trên bàn thờ'),
+            ('Hỏi nhân chứng','Nghe lời khai, rồi hỏi về từng chứng cứ bạn đã thu thập.','interview','Phỏng vấn bà Út, hàng xóm đối diện'),
+            ('Suy luận','Chọn chứng cứ trực tiếp, nối manh mối trên bảng dây đỏ, điền bảng suy luận.','deduction','Bảng dây đỏ nối các chứng cứ'),
+            ('Đối chất và dựng lại đêm đó','Đưa chứng cứ ra bẻ gãy từng lời khai, rồi sắp xếp hoặc chỉnh đồng hồ cho đúng trình tự sự kiện.','confront','Đối chất với nghi phạm')] if vi else
+           [('Explore the scene','Tap every piece of evidence in the scene art and use the lens to reveal hidden detail.','explore','The scene at Mr. Thạch\'s house with three incense sticks on the altar'),
+            ('Question the witness','Hear the statement, then ask about each piece of evidence you have collected.','interview','Questioning Mrs. Út, the neighbour across the street'),
+            ('Deduce','Pick direct evidence, connect clues on the red-string board, fill in the deduction grid.','deduction','The red-string board linking the evidence'),
+            ('Confront and rebuild the night','Break each false claim with evidence, then order the events or set the clock to rebuild what happened.','confront','Confronting the suspect')],
+     feat='Điểm nổi bật' if vi else 'Highlights',
+     feats=[('43 vụ án','Bối cảnh Việt Nam: tiệm ảnh, chợ đầu mối, nhà thờ họ, văn phòng quỹ hụi… từ nhập môn đến thử thách, kèm loạt vụ liên quan đến tâm linh mà mọi hiện tượng đều có lời giải hợp lý.'),
+            ('Chơi offline','Không cần tài khoản, không cần mạng để chơi. Tiến trình lưu ngay trên máy.'),
+            ('Công bằng','Mọi đáp án đều có thể suy ra từ chứng cứ. Gợi ý nhiều bước, bạn tự chọn khi nào mở.'),
+            ('Tiếng Việt và English','Chuyển ngôn ngữ ngay trong game.')] if vi else
+           [('43 cases','Set in Vietnam: a photo studio, a wholesale market, a clan hall, a rotating-savings office… from beginner to challenge, plus a run of spiritual-themed cases where every apparent phenomenon has a rational explanation.'),
+            ('Plays offline','No account and no internet needed to play. Progress is saved on your device.'),
+            ('Fair play','Every answer can be deduced from the evidence. Hints come in steps and you choose when to open them.'),
+            ('Vietnamese and English','Switch language inside the game.')],
+     cast='Những người bạn sẽ gặp' if vi else 'People you will meet',
+     cast_note='Nhân chứng ở một số vụ án. Mỗi người đều có điều muốn nói, hoặc muốn giấu.' if vi else 'Witnesses from some of the cases. Each has something to say, or something to hide.',
+     people=[('036','Thầy Sáu','Người dẫn cầu cơ','Master Sáu','Séance leader'),('037','Bà Út','Hàng xóm đối diện','Mrs. Út','Neighbour across the street'),('039','Cô Hoa','Hàng xóm nhà số 14','Ms. Hoa','Neighbour at no. 14'),('040','Cô Tư','Cô đồng','Cô Tư','The medium'),('041','Anh Sơn','Thợ điện','Mr. Sơn','Electrician'),('043','Thợ Lực','Thợ đá khắc bia','Lực','Stonemason')],
+     shots='Hình ảnh' if vi else 'Screenshots',
+     scenes=[('scene-photo-shop','Hiện trường tiệm ảnh','Hiện trường: tiệm ảnh đêm mưa','Photo studio crime scene','The scene: a photo studio on a rainy night'),
+             ('scene-print-shop','Phố Lò Rèn về đêm với cửa sổ có bóng người sau rèm','Bóng người trên rèm','Lò Rèn street at night with a silhouette behind a curtain','The shadow on the curtain'),
+             ('scene-market','Khu chợ đầu mối ven sông lúc chạng vạng','Người bị bịt mắt','Riverside wholesale market at dusk','The blindfolded man'),
+             ('scene-incense','Phòng thờ gia tiên với ba nén hương cháy dở','Phòng thờ: nén hương cháy dở','Ancestral altar room with three half-burned incense sticks','The altar room: the half-burned incense')],
+     try_h='Thử một vụ' if vi else 'Try a case',
+     try_eyebrow='VỤ MIỄN PHÍ · 036 · TRUNG BÌNH' if vi else 'FREE CASE · 036 · INTERMEDIATE',
+     try_title='Đêm cầu cơ' if vi else 'The Séance Night',
+     try_text='Tối rằm, nhà ông Hạnh cầu cơ trong phòng khách tắt đèn. Năm người cùng đặt ngón tay lên một chiếc ly. Ông hỏi “Ai muốn hại tôi?”, chiếc ly trượt viết ra ba chữ M-A-I. Đèn bật lên lúc 21:17 thì ông đã gục. Chiếc ly có thật sự tự di chuyển?' if vi else 'On the full-moon night, Mr. Hạnh holds a séance in his darkened living room. Five people rest a finger on a glass. He asks “Who wants to hurt me?” and the glass slides to spell M-A-I. When the lights come on at 21:17 he has collapsed. Did the glass really move by itself?',
+     try_loc='Nhà ông Hạnh · phòng khách' if vi else 'Mr. Hạnh\'s house · living room',
+     unlock='Mở khóa vụ án' if vi else 'Unlocking cases',
+     tiers=[('7','Miễn phí','Vụ 001–006 và 036. Chơi ngay, không cần xem gì.'),('10','Xem quảng cáo','Vụ 007–015 và 037. Xem 3 quảng cáo ngắn cho mỗi vụ, mở vĩnh viễn.'),('26','Mua một lần','Mở toàn bộ vụ án, không cần xem quảng cáo.')] if vi else
+            [('7','Free','Cases 001–006 and 036. Play right away.'),('10','Watch ads','Cases 007–015 and 037. Watch 3 short ads per case to unlock it for good.'),('26','One-time purchase','Unlocks every case, no ads.')],
+     paper='Gói “Mở toàn bộ vụ án” là giao dịch <strong>mua một lần</strong>, không phải thuê bao và không tự gia hạn. Quảng cáo chỉ hiện khi bạn tự bấm xem, không bao giờ xen giữa lúc điều tra.' if vi else 'The “Unlock all cases” pack is a <strong>one-time purchase</strong>. It is not a subscription and never renews. Ads only play when you choose to watch one, never in the middle of an investigation.',
+     faq='Câu hỏi thường gặp' if vi else 'Frequently asked questions',
+     faqs=[('Chơi có tốn tiền không?','7 vụ đầu miễn phí. 10 vụ tiếp theo mở bằng cách xem quảng cáo do bạn chủ động bấm. Muốn mở tất cả thì mua một lần, không thuê bao.'),
+           ('Có cần mạng không?','Không. Toàn bộ vụ án nằm trong máy. Chỉ cần mạng khi xem quảng cáo hoặc mua gói.'),
+           ('Dữ liệu của tôi lưu ở đâu?','Tiến trình, ghi chú và cài đặt lưu ngay trên máy của bạn. Xem Chính sách quyền riêng tư để biết chi tiết.'),
+           ('Các vụ tâm linh có phải chuyện có thật không?','Không. Mọi vụ đều hư cấu và luôn có lời giải hợp lý từ chứng cứ. Game không khẳng định hay phủ nhận niềm tin của ai.')] if vi else
+          [('Does it cost anything to play?','The first 7 cases are free. The next 10 unlock by watching ads you choose to watch. To open everything, make a one-time purchase, no subscription.'),
+           ('Do I need an internet connection?','No. Every case is stored on your device. You only need a connection to watch an ad or buy the pack.'),
+           ('Where is my data stored?','Your progress, notes and settings stay on your device. See the Privacy Policy for details.'),
+           ('Are the spiritual cases based on real events?','No. Every case is fiction and always has a rational explanation that follows from the evidence. The game neither affirms nor denies anyone\'s beliefs.')],
+     info='Thông tin' if vi else 'Information',
+     infot='Dành cho người chơi từ 13 tuổi. Nội dung có vụ án mạng được kể bằng chữ, không có hình ảnh máu me. Xem <a href="privacy.html">Chính sách quyền riêng tư</a>, <a href="terms.html">Điều khoản sử dụng</a> và <a href="support.html">Hỗ trợ</a>.' if vi else 'For players aged 13 and over. Some cases involve a murder told in text, with no graphic imagery. See the <a href="privacy.html">Privacy Policy</a>, <a href="terms.html">Terms of Use</a> and <a href="support.html">Support</a>.')
+    e=html.escape
+    stats=''.join(f'<li><b>{a}</b> {b}</li>' for a,b in L['stats'])
+    steps=''.join(f'<li><div class="phone"><img src="{pre}assets/shots/{lang}_{k}.webp" alt="{e(alt)}" loading="lazy" width="560" height="1218"></div><span class="n">{i+1}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i,(t,d,k,alt) in enumerate(L['steps']))
+    feats=''.join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t,d in L['feats'])
+    cast=''.join(f'<figure><img src="{pre}assets/chars/{n}.webp" alt="{e(nv if vi else ne)}" loading="lazy" width="360" height="450"><figcaption><b>{e(nv if vi else ne)}</b>{e(rv if vi else re_)}</figcaption></figure>' for n,nv,rv,ne,re_ in L['people'])
+    shots=''.join(f'<figure><img src="{pre}assets/{f}.webp" alt="{e(av if vi else ae)}" loading="lazy" width="1000" height="667"><figcaption>{e(cv if vi else ce)}</figcaption></figure>' for f,av,cv,ae,ce in L['scenes'])
+    tiers=''.join(f'<div class="tier"><b>{n}</b><h3>{e(t)}</h3><p>{e(d)}</p></div>' for n,t,d in L['tiers'])
+    faq=''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in L['faqs'])
+    return f'''
+<section class="hero"><img src="{pre}assets/scene-photo-shop.webp" alt="{e(L['alt_hero'])}" width="1000" height="667">
+<div class="wrap"><p class="eyebrow">{e(L['eyebrow'])}</p>
+<h1>{e(L['h1'])}</h1>
+<p class="lead">{e(L['lead'])}</p>
+<ul class="stats">{stats}</ul>
+<div class="actions"><a class="btn" href="#screens">{e(L['b1'])}</a><a class="btn ghost" href="#how">{e(L['b2'])}</a><span class="soon">{e(L['soon'])}</span></div></div></section>
 <main class="wrap">
-<h2 id="how">Cách phá một vụ án</h2>
-<div class="grid">
-<div class="card"><h3>1. Khám phá hiện trường</h3><p>Chạm vào từng vật chứng trong ảnh hiện trường, dùng đèn soi để thấy chi tiết ẩn.</p></div>
-<div class="card"><h3>2. Hỏi nhân chứng</h3><p>Nghe lời khai, rồi hỏi về từng chứng cứ bạn đã thu thập.</p></div>
-<div class="card"><h3>3. Suy luận</h3><p>Chọn chứng cứ trực tiếp, nối manh mối trên bảng dây đỏ, điền bảng suy luận.</p></div>
-<div class="card"><h3>4. Đối chất và dựng lại đêm đó</h3><p>Đưa chứng cứ ra bẻ gãy từng lời khai, rồi sắp xếp hoặc chỉnh đồng hồ cho đúng trình tự sự kiện.</p></div>
-</div>
-<h2>Điểm nổi bật</h2>
-<div class="grid">
-<div class="card"><h3>43 vụ án</h3><p>Bối cảnh Việt Nam: tiệm ảnh, chợ đầu mối, nhà thờ họ, văn phòng quỹ hụi… từ nhập môn đến thử thách, kèm loạt vụ liên quan đến tâm linh mà mọi hiện tượng đều có lời giải hợp lý.</p></div>
-<div class="card"><h3>Chơi offline</h3><p>Không cần tài khoản, không cần mạng để chơi. Tiến trình lưu ngay trên máy.</p></div>
-<div class="card"><h3>Công bằng</h3><p>Mọi đáp án đều có thể suy ra từ chứng cứ. Gợi ý nhiều bước, bạn tự chọn khi nào mở.</p></div>
-<div class="card"><h3>Tiếng Việt và English</h3><p>Chuyển ngôn ngữ ngay trong game.</p></div>
-</div>
-<h2 id="screens">Hình ảnh</h2>
-<div class="shots">
-<figure><img src="assets/scene-photo-shop.jpg" alt="Hiện trường tiệm ảnh" loading="lazy" width="1000" height="667"><figcaption>Hiện trường: tiệm ảnh đêm mưa</figcaption></figure>
-<figure><img src="assets/scene-print-shop.jpg" alt="Phố Lò Rèn về đêm với cửa sổ có bóng người sau rèm" loading="lazy" width="1000" height="667"><figcaption>Bóng người trên rèm</figcaption></figure>
-<figure><img src="assets/scene-market.jpg" alt="Khu chợ đầu mối ven sông lúc chạng vạng" loading="lazy" width="1000" height="667"><figcaption>Người bị bịt mắt</figcaption></figure>
-</div>
-<h2>Mở khóa vụ án</h2>
-<div class="paper"><p><strong>7 vụ đầu miễn phí</strong> (001–006 và 036). Các vụ tiếp theo mở bằng một trong hai cách: xem 3 quảng cáo ngắn cho mỗi vụ (10 vụ: 007–015 và 037), hoặc mua <strong>một lần</strong> gói “Mở toàn bộ vụ án” để mở tất cả và không cần xem quảng cáo. Gói này không phải thuê bao và không tự gia hạn. Quảng cáo chỉ hiện khi bạn tự bấm xem, không bao giờ xen giữa lúc điều tra.</p></div>
-<h2>Thông tin</h2>
-<p>Dành cho người chơi từ 13 tuổi. Nội dung có vụ án mạng được kể bằng chữ, không có hình ảnh máu me. Xem <a href="privacy.html">Chính sách quyền riêng tư</a>, <a href="terms.html">Điều khoản sử dụng</a> và <a href="support.html">Hỗ trợ</a>.</p>
+<h2 id="how">{e(L['how'])}</h2>
+<ol class="steps">{steps}</ol>
+<h2>{e(L['feat'])}</h2>
+<div class="grid">{feats}</div>
+<h2>{e(L['cast'])}</h2>
+<p class="muted">{e(L['cast_note'])}</p>
+<div class="cast">{cast}</div>
+<h2 id="screens">{e(L['shots'])}</h2>
+<div class="shots">{shots}</div>
+<h2>{e(L['try_h'])}</h2>
+<div class="try"><p class="eyebrow">{e(L['try_eyebrow'])}</p><h3>{e(L['try_title'])}</h3><p>{e(L['try_text'])}</p><p class="muted">{e(L['try_loc'])}</p></div>
+<h2>{e(L['unlock'])}</h2>
+<div class="tiers">{tiers}</div>
+<div class="paper"><p>{L['paper']}</p></div>
+<h2>{e(L['faq'])}</h2>
+{faq}
+<h2>{e(L['info'])}</h2>
+<p>{L['infot']}</p>
 </main>
 '''
+
+home_vi=home('vi')
 page('vi','index','Sự Thật Thứ 2 — Game điều tra phá án offline cho iPhone','Sự Thật Thứ 2: game điều tra phá án offline với 43 vụ án bối cảnh Việt Nam. Khám phá hiện trường, hỏi nhân chứng, nối manh mối và vạch trần lời khai dối.',home_vi)
 
 privacy_vi=f'''<main class="wrap doc">
@@ -297,40 +392,7 @@ support_vi=f'''<main class="wrap doc">
 page('vi','support','Hỗ trợ — Sự Thật Thứ 2','Hỗ trợ Sự Thật Thứ 2: khôi phục mua hàng, quảng cáo, lưu tiến trình, chơi lại và liên hệ báo lỗi.',support_vi)
 
 # ---------------- ENGLISH ----------------
-home_en=f'''
-<section class="hero"><img src="../assets/scene-photo-shop.jpg" alt="An old photo studio on a rainy night with a warm lamp over the desk" width="1000" height="667">
-<div class="wrap"><p class="eyebrow">Every detail has a story</p>
-<h1>The Second Truth</h1>
-<p class="lead">An offline detective game. Explore the scene, question witnesses, connect clues and break false statements. Don't trust the first truth.</p>
-<ul class="stats"><li><b>43</b> cases</li><li><b>Offline</b> no internet needed</li><li><b>VI · EN</b> two languages</li><li><b>0</b> accounts</li></ul>
-<div class="actions"><a class="btn" href="#screens">See the game</a><a class="btn ghost" href="#how">How to play</a><span class="soon">Coming soon to the App Store (iPhone)</span></div></div></section>
-<main class="wrap">
-<h2 id="how">How to solve a case</h2>
-<div class="grid">
-<div class="card"><h3>1. Explore the scene</h3><p>Tap every piece of evidence in the scene art and use the lens to reveal hidden detail.</p></div>
-<div class="card"><h3>2. Question the witness</h3><p>Hear the statement, then ask about each piece of evidence you have collected.</p></div>
-<div class="card"><h3>3. Deduce</h3><p>Pick direct evidence, connect clues on the red-string board, fill in the deduction grid.</p></div>
-<div class="card"><h3>4. Confront and rebuild the night</h3><p>Break each false claim with evidence, then order the events or set the clock to rebuild what happened.</p></div>
-</div>
-<h2>Highlights</h2>
-<div class="grid">
-<div class="card"><h3>43 cases</h3><p>Set in Vietnam: a photo studio, a wholesale market, a clan hall, a rotating-savings office… from beginner to challenge, plus a run of spiritual-themed cases where every apparent phenomenon has a rational explanation.</p></div>
-<div class="card"><h3>Plays offline</h3><p>No account and no internet needed to play. Progress is saved on your device.</p></div>
-<div class="card"><h3>Fair play</h3><p>Every answer can be deduced from the evidence. Hints come in steps and you choose when to open them.</p></div>
-<div class="card"><h3>Vietnamese and English</h3><p>Switch language inside the game.</p></div>
-</div>
-<h2 id="screens">Screenshots</h2>
-<div class="shots">
-<figure><img src="../assets/scene-photo-shop.jpg" alt="Photo studio crime scene" loading="lazy" width="1000" height="667"><figcaption>The scene: a photo studio on a rainy night</figcaption></figure>
-<figure><img src="../assets/scene-print-shop.jpg" alt="Lò Rèn street at night with a silhouette behind a curtain" loading="lazy" width="1000" height="667"><figcaption>The shadow on the curtain</figcaption></figure>
-<figure><img src="../assets/scene-market.jpg" alt="Riverside wholesale market at dusk" loading="lazy" width="1000" height="667"><figcaption>The blindfolded man</figcaption></figure>
-</div>
-<h2>Unlocking cases</h2>
-<div class="paper"><p><strong>The first 7 cases are free</strong> (001–006 and 036). Further cases unlock in one of two ways: watch 3 short ads per case (10 cases: 007–015 and 037), or make a <strong>one-time</strong> purchase of “Unlock all cases”, which opens everything with no ads. It is not a subscription and never renews. Ads only play when you choose to watch one, never in the middle of an investigation.</p></div>
-<h2>Information</h2>
-<p>For players aged 13 and over. Some cases involve a murder told in text, with no graphic imagery. See the <a href="privacy.html">Privacy Policy</a>, <a href="terms.html">Terms of Use</a> and <a href="support.html">Support</a>.</p>
-</main>
-'''
+home_en=home('en')
 page('en','index','The Second Truth — An offline detective game for iPhone','The Second Truth (Sự Thật Thứ 2): an offline detective game with 43 cases set in Vietnam. Explore scenes, question witnesses, connect clues and break false statements.',home_en)
 
 privacy_en=f'''<main class="wrap doc">
@@ -456,3 +518,6 @@ open(ROOT+'/assets/style.css','w').write(CSS.strip()+'\n')
 open(ROOT+'/assets/site.js','w').write(JS.strip()+'\n')
 open(ROOT+'/.nojekyll','w').write('')
 print('ok')
+open(ROOT+'/robots.txt','w').write('User-agent: *\nAllow: /\nSitemap: '+BASE+'sitemap.xml\n')
+pages=[p for l in ('','en/') for p in (l+'index.html',l+'support.html',l+'privacy.html',l+'terms.html')]
+open(ROOT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}{q}</loc></url>\n' for q in pages)+'</urlset>\n')

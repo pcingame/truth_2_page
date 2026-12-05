@@ -1,5 +1,5 @@
 (function(d){d.documentElement.classList.add('js');var h=d.querySelector('header.top'),
-els=d.querySelectorAll('.card,.shots figure,.paper,main h2');
+els=d.querySelectorAll('.card,.shots figure,.paper,main h2,.steps li,.cast figure,.tier,.try');
 els.forEach(function(e){e.classList.add('rv')});
 if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')})}else{
 var o=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){var e=x.target,i=[].indexOf.call(e.parentNode.children,e);e.style.transitionDelay=Math.min(i,4)*70+'ms';e.classList.add('in');o.unobserve(e)}})},{threshold:.12});

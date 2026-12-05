@@ -4,7 +4,7 @@ Trang giới thiệu, hỗ trợ, quyền riêng tư và điều khoản của g
 
 - `index.html`, `support.html`, `privacy.html`, `terms.html`: tiếng Việt
 - `en/…`: bản tiếng Anh
-- `assets/`: CSS và ảnh minh họa
+- `assets/`: CSS, ảnh cảnh, `shots/` (ảnh chụp game vi/en, chụp bằng `integration_test/site_shots_test.dart` trong repo game), `chars/` (chân dung), `og.jpg`
 
 Dùng cho App Store Connect:
 

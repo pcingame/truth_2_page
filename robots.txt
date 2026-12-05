@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://truth-2-page.vercel.app/sitemap.xml
