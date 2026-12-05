@@ -68,6 +68,12 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
 .hero .wrap>*{opacity:0;transform:translateY(18px);animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
 .hero .wrap>:nth-child(2){animation-delay:.12s}.hero .wrap>:nth-child(3){animation-delay:.24s}.hero .wrap>:nth-child(4){animation-delay:.36s}
 @keyframes up{to{opacity:1;transform:none}}
+.hero .wrap>:nth-child(5){animation-delay:.48s}
+.stats{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;padding:0;margin:0 0 22px;color:var(--muted);font-size:14px}
+.stats b{color:var(--amber);font-size:17px;margin-right:4px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.actions .soon{animation:pulse 2.6s 1.4s ease-in-out infinite}
+h2[id]{scroll-margin-top:76px}
 .soon{animation:up .8s .36s forwards,pulse 2.6s 1.4s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(212,180,125,.12)}}
 .card{transition:transform .25s,border-color .25s,box-shadow .25s}
@@ -88,7 +94,7 @@ header.top .wrap{gap:6px 12px;padding-top:6px;padding-bottom:6px}
 nav{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:14px;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap}
 .brand{font-size:13px}.hero .light{display:none}.card{padding:16px}
-.btn,.soon{display:block;text-align:center}}
+.btn,.soon{display:block;text-align:center}.actions{display:grid}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .hero .wrap>*,.js .rv{opacity:1!important;transform:none!important}}
 '''
@@ -141,9 +147,10 @@ home_vi=f'''
 <div class="wrap"><p class="eyebrow">Mỗi chi tiết đều có một câu chuyện</p>
 <h1>Sự Thật Thứ 2</h1>
 <p class="lead">Game điều tra phá án chơi hoàn toàn offline. Khám phá hiện trường, hỏi nhân chứng, nối các manh mối và vạch trần lời khai dối. Đừng tin vào sự thật đầu tiên.</p>
-<span class="soon">Sắp ra mắt trên App Store (iPhone)</span></div></section>
+<ul class="stats"><li><b>43</b> vụ án</li><li><b>Offline</b> không cần mạng</li><li><b>VI · EN</b> hai ngôn ngữ</li><li><b>0</b> tài khoản</li></ul>
+<div class="actions"><a class="btn" href="#screens">Xem hình ảnh</a><a class="btn ghost" href="#how">Cách chơi</a><span class="soon">Sắp ra mắt trên App Store (iPhone)</span></div></div></section>
 <main class="wrap">
-<h2>Cách phá một vụ án</h2>
+<h2 id="how">Cách phá một vụ án</h2>
 <div class="grid">
 <div class="card"><h3>1. Khám phá hiện trường</h3><p>Chạm vào từng vật chứng trong ảnh hiện trường, dùng đèn soi để thấy chi tiết ẩn.</p></div>
 <div class="card"><h3>2. Hỏi nhân chứng</h3><p>Nghe lời khai, rồi hỏi về từng chứng cứ bạn đã thu thập.</p></div>
@@ -152,24 +159,24 @@ home_vi=f'''
 </div>
 <h2>Điểm nổi bật</h2>
 <div class="grid">
-<div class="card"><h3>35 vụ án</h3><p>Bối cảnh Việt Nam: tiệm ảnh, chợ đầu mối, nhà thờ họ, văn phòng quỹ hụi… từ nhập môn đến thử thách.</p></div>
+<div class="card"><h3>43 vụ án</h3><p>Bối cảnh Việt Nam: tiệm ảnh, chợ đầu mối, nhà thờ họ, văn phòng quỹ hụi… từ nhập môn đến thử thách, kèm loạt vụ liên quan đến tâm linh mà mọi hiện tượng đều có lời giải hợp lý.</p></div>
 <div class="card"><h3>Chơi offline</h3><p>Không cần tài khoản, không cần mạng để chơi. Tiến trình lưu ngay trên máy.</p></div>
 <div class="card"><h3>Công bằng</h3><p>Mọi đáp án đều có thể suy ra từ chứng cứ. Gợi ý nhiều bước, bạn tự chọn khi nào mở.</p></div>
 <div class="card"><h3>Tiếng Việt và English</h3><p>Chuyển ngôn ngữ ngay trong game.</p></div>
 </div>
-<h2>Hình ảnh</h2>
+<h2 id="screens">Hình ảnh</h2>
 <div class="shots">
 <figure><img src="assets/scene-photo-shop.jpg" alt="Hiện trường tiệm ảnh" loading="lazy" width="1000" height="667"><figcaption>Hiện trường: tiệm ảnh đêm mưa</figcaption></figure>
 <figure><img src="assets/scene-print-shop.jpg" alt="Phố Lò Rèn về đêm với cửa sổ có bóng người sau rèm" loading="lazy" width="1000" height="667"><figcaption>Bóng người trên rèm</figcaption></figure>
 <figure><img src="assets/scene-market.jpg" alt="Khu chợ đầu mối ven sông lúc chạng vạng" loading="lazy" width="1000" height="667"><figcaption>Người bị bịt mắt</figcaption></figure>
 </div>
 <h2>Mở khóa vụ án</h2>
-<div class="paper"><p><strong>6 vụ đầu miễn phí.</strong> Các vụ tiếp theo mở bằng một trong hai cách: xem 3 quảng cáo ngắn cho mỗi vụ (nhóm vụ 007–015), hoặc mua <strong>một lần</strong> gói “Mở toàn bộ vụ án” để mở tất cả và không cần xem quảng cáo. Gói này không phải thuê bao và không tự gia hạn. Quảng cáo chỉ hiện khi bạn tự bấm xem, không bao giờ xen giữa lúc điều tra.</p></div>
+<div class="paper"><p><strong>7 vụ đầu miễn phí</strong> (001–006 và 036). Các vụ tiếp theo mở bằng một trong hai cách: xem 3 quảng cáo ngắn cho mỗi vụ (10 vụ: 007–015 và 037), hoặc mua <strong>một lần</strong> gói “Mở toàn bộ vụ án” để mở tất cả và không cần xem quảng cáo. Gói này không phải thuê bao và không tự gia hạn. Quảng cáo chỉ hiện khi bạn tự bấm xem, không bao giờ xen giữa lúc điều tra.</p></div>
 <h2>Thông tin</h2>
 <p>Dành cho người chơi từ 13 tuổi. Nội dung có vụ án mạng được kể bằng chữ, không có hình ảnh máu me. Xem <a href="privacy.html">Chính sách quyền riêng tư</a>, <a href="terms.html">Điều khoản sử dụng</a> và <a href="support.html">Hỗ trợ</a>.</p>
 </main>
 '''
-page('vi','index','Sự Thật Thứ 2 — Game điều tra phá án offline cho iPhone','Sự Thật Thứ 2: game điều tra phá án offline với 35 vụ án bối cảnh Việt Nam. Khám phá hiện trường, hỏi nhân chứng, nối manh mối và vạch trần lời khai dối.',home_vi)
+page('vi','index','Sự Thật Thứ 2 — Game điều tra phá án offline cho iPhone','Sự Thật Thứ 2: game điều tra phá án offline với 43 vụ án bối cảnh Việt Nam. Khám phá hiện trường, hỏi nhân chứng, nối manh mối và vạch trần lời khai dối.',home_vi)
 
 privacy_vi=f'''<main class="wrap doc">
 <p class="eyebrow">Chính sách quyền riêng tư</p>
@@ -251,8 +258,8 @@ terms_vi=f'''<main class="wrap doc">
 <p>Mọi vụ án, nhân vật, địa điểm, tổ chức và sự kiện trong game đều hư cấu. Nếu có điểm trùng với người hoặc việc có thật thì đó là ngẫu nhiên. Một số vụ án có nội dung án mạng được kể bằng chữ; game dành cho người từ 13 tuổi trở lên.</p>
 <h2>3. Mở khóa, quảng cáo và mua hàng</h2>
 <ul>
-<li>6 vụ đầu miễn phí.</li>
-<li>Mỗi vụ trong nhóm vụ 007–015 mở vĩnh viễn sau khi bạn xem đủ 3 quảng cáo thưởng cho vụ đó. Quảng cáo chỉ chạy khi bạn chủ động bấm.</li>
+<li>7 vụ miễn phí (001–006 và 036).</li>
+<li>Mỗi vụ trong nhóm xem quảng cáo (007–015 và 037) mở vĩnh viễn sau khi bạn xem đủ 3 quảng cáo thưởng cho vụ đó. Quảng cáo chỉ chạy khi bạn chủ động bấm.</li>
 <li>Gói “Mở toàn bộ vụ án” là giao dịch mua một lần, không tự gia hạn, mở mọi vụ án hiện có trong game. Các vụ án mới thêm trong các bản cập nhật có thể nằm trong gói này hoặc được bán riêng; chúng tôi sẽ nêu rõ khi phát hành.</li>
 <li>Việc thanh toán, hóa đơn và hoàn tiền do Apple xử lý. Để yêu cầu hoàn tiền, truy cập <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. Chúng tôi không thể tự hoàn tiền giao dịch qua App Store.</li>
 <li>Quyền mua được gắn với tài khoản Apple của bạn. Dùng “Khôi phục mua hàng” để lấy lại trên thiết bị mới.</li>
@@ -276,7 +283,7 @@ support_vi=f'''<main class="wrap doc">
 <h2>Câu hỏi thường gặp</h2>
 <details><summary>Làm sao khôi phục gói đã mua trên máy mới?</summary><p>Mở tab <strong>Hồ sơ</strong> trong game và bấm <strong>Khôi phục mua hàng</strong>. Bạn cần đăng nhập cùng tài khoản Apple đã mua. Game chỉ hỏi Apple khi bạn bấm nút này.</p></details>
 <details><summary>Tôi đã mua nhưng vụ án vẫn bị khóa.</summary><p>Giao dịch có thể đang chờ xác nhận (ví dụ “Hỏi để mua” của Chia sẻ trong gia đình). Chờ giao dịch hoàn tất rồi mở lại game, hoặc bấm “Khôi phục mua hàng”. Nếu bị trừ tiền mà vẫn không mở được, hãy báo cho chúng tôi kèm thời điểm mua.</p></details>
-<details><summary>Không thấy quảng cáo để mở vụ án.</summary><p>Quảng cáo cần kết nối mạng và không phải lúc nào cũng có sẵn. Kiểm tra mạng rồi thử lại sau ít phút. Mỗi vụ trong nhóm vụ 007–015 cần xem 3 quảng cáo; tiến độ (ví dụ 1/3) được lưu lại. Bạn phải xem hết quảng cáo mới được tính.</p></details>
+<details><summary>Không thấy quảng cáo để mở vụ án.</summary><p>Quảng cáo cần kết nối mạng và không phải lúc nào cũng có sẵn. Kiểm tra mạng rồi thử lại sau ít phút. Mỗi vụ trong nhóm xem quảng cáo (007–015 và 037) cần xem 3 quảng cáo; tiến độ (ví dụ 1/3) được lưu lại. Bạn phải xem hết quảng cáo mới được tính.</p></details>
 <details><summary>Tại sao game hỏi về “theo dõi”?</summary><p>Đó là hộp thoại bắt buộc của Apple trước khi quảng cáo dùng mã định danh thiết bị. Bạn có thể từ chối: quảng cáo vẫn hiện nhưng không cá nhân hóa, và bạn vẫn chơi bình thường. Xem <a href="privacy.html">Chính sách quyền riêng tư</a>.</p></details>
 <details><summary>Tiến trình của tôi lưu ở đâu? Có mất khi gỡ game không?</summary><p>Tiến trình lưu trên thiết bị, không đồng bộ lên máy chủ (chỉ điểm từng vụ được gửi nếu bạn bật bảng xếp hạng online). Gỡ game sẽ xóa tiến trình. Quyền đã mua thì khôi phục lại được bằng “Khôi phục mua hàng”, còn tiến trình từng vụ thì không.</p></details>
 <details><summary>Tôi muốn chơi lại một vụ từ đầu.</summary><p>Khi đã khép hồ sơ, vào màn báo cáo của vụ đó và chọn <strong>Chơi lại vụ án</strong>.</p></details>
@@ -295,9 +302,10 @@ home_en=f'''
 <div class="wrap"><p class="eyebrow">Every detail has a story</p>
 <h1>The Second Truth</h1>
 <p class="lead">An offline detective game. Explore the scene, question witnesses, connect clues and break false statements. Don't trust the first truth.</p>
-<span class="soon">Coming soon to the App Store (iPhone)</span></div></section>
+<ul class="stats"><li><b>43</b> cases</li><li><b>Offline</b> no internet needed</li><li><b>VI · EN</b> two languages</li><li><b>0</b> accounts</li></ul>
+<div class="actions"><a class="btn" href="#screens">See the game</a><a class="btn ghost" href="#how">How to play</a><span class="soon">Coming soon to the App Store (iPhone)</span></div></div></section>
 <main class="wrap">
-<h2>How to solve a case</h2>
+<h2 id="how">How to solve a case</h2>
 <div class="grid">
 <div class="card"><h3>1. Explore the scene</h3><p>Tap every piece of evidence in the scene art and use the lens to reveal hidden detail.</p></div>
 <div class="card"><h3>2. Question the witness</h3><p>Hear the statement, then ask about each piece of evidence you have collected.</p></div>
@@ -306,24 +314,24 @@ home_en=f'''
 </div>
 <h2>Highlights</h2>
 <div class="grid">
-<div class="card"><h3>35 cases</h3><p>Set in Vietnam: a photo studio, a wholesale market, a clan hall, a rotating-savings office… from beginner to challenge.</p></div>
+<div class="card"><h3>43 cases</h3><p>Set in Vietnam: a photo studio, a wholesale market, a clan hall, a rotating-savings office… from beginner to challenge, plus a run of spiritual-themed cases where every apparent phenomenon has a rational explanation.</p></div>
 <div class="card"><h3>Plays offline</h3><p>No account and no internet needed to play. Progress is saved on your device.</p></div>
 <div class="card"><h3>Fair play</h3><p>Every answer can be deduced from the evidence. Hints come in steps and you choose when to open them.</p></div>
 <div class="card"><h3>Vietnamese and English</h3><p>Switch language inside the game.</p></div>
 </div>
-<h2>Screenshots</h2>
+<h2 id="screens">Screenshots</h2>
 <div class="shots">
 <figure><img src="../assets/scene-photo-shop.jpg" alt="Photo studio crime scene" loading="lazy" width="1000" height="667"><figcaption>The scene: a photo studio on a rainy night</figcaption></figure>
 <figure><img src="../assets/scene-print-shop.jpg" alt="Lò Rèn street at night with a silhouette behind a curtain" loading="lazy" width="1000" height="667"><figcaption>The shadow on the curtain</figcaption></figure>
 <figure><img src="../assets/scene-market.jpg" alt="Riverside wholesale market at dusk" loading="lazy" width="1000" height="667"><figcaption>The blindfolded man</figcaption></figure>
 </div>
 <h2>Unlocking cases</h2>
-<div class="paper"><p><strong>The first 6 cases are free.</strong> Further cases unlock in one of two ways: watch 3 short ads per case (cases 007–015), or make a <strong>one-time</strong> purchase of “Unlock all cases”, which opens everything with no ads. It is not a subscription and never renews. Ads only play when you choose to watch one, never in the middle of an investigation.</p></div>
+<div class="paper"><p><strong>The first 7 cases are free</strong> (001–006 and 036). Further cases unlock in one of two ways: watch 3 short ads per case (10 cases: 007–015 and 037), or make a <strong>one-time</strong> purchase of “Unlock all cases”, which opens everything with no ads. It is not a subscription and never renews. Ads only play when you choose to watch one, never in the middle of an investigation.</p></div>
 <h2>Information</h2>
 <p>For players aged 13 and over. Some cases involve a murder told in text, with no graphic imagery. See the <a href="privacy.html">Privacy Policy</a>, <a href="terms.html">Terms of Use</a> and <a href="support.html">Support</a>.</p>
 </main>
 '''
-page('en','index','The Second Truth — An offline detective game for iPhone','The Second Truth (Sự Thật Thứ 2): an offline detective game with 35 cases set in Vietnam. Explore scenes, question witnesses, connect clues and break false statements.',home_en)
+page('en','index','The Second Truth — An offline detective game for iPhone','The Second Truth (Sự Thật Thứ 2): an offline detective game with 43 cases set in Vietnam. Explore scenes, question witnesses, connect clues and break false statements.',home_en)
 
 privacy_en=f'''<main class="wrap doc">
 <p class="eyebrow">Privacy policy</p>
@@ -405,8 +413,8 @@ terms_en=f'''<main class="wrap doc">
 <p>All cases, characters, places, organizations and events in the game are fictional. Any resemblance to real people or events is coincidental. Some cases involve a murder told in text; the game is intended for players aged 13 and over.</p>
 <h2>3. Unlocking, ads and purchases</h2>
 <ul>
-<li>The first 6 cases are free.</li>
-<li>Each case in the 007–015 group unlocks permanently once you have watched 3 rewarded ads for that case. Ads only play when you choose to watch one.</li>
+<li>7 cases are free (001–006 and 036).</li>
+<li>Each case in the ad group (007–015 and 037) unlocks permanently once you have watched 3 rewarded ads for that case. Ads only play when you choose to watch one.</li>
 <li>“Unlock all cases” is a one-time purchase that does not renew and opens every case currently in the game. Cases added in later updates may be included or sold separately; we will say so when they are released.</li>
 <li>Payment, receipts and refunds are handled by Apple. To request a refund visit <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. We cannot refund App Store purchases ourselves.</li>
 <li>Your purchase is tied to your Apple account. Use “Restore purchases” to recover it on a new device.</li>
@@ -430,7 +438,7 @@ support_en=f'''<main class="wrap doc">
 <h2>Frequently asked questions</h2>
 <details><summary>How do I restore my purchase on a new device?</summary><p>Open the <strong>Profile</strong> tab in the game and tap <strong>Restore purchases</strong>. You must be signed in with the same Apple account that made the purchase. The game only asks Apple when you tap this button.</p></details>
 <details><summary>I purchased but cases are still locked.</summary><p>The transaction may be pending (for example Family Sharing “Ask to Buy”). Wait for it to complete and reopen the game, or tap “Restore purchases”. If you were charged and it still does not unlock, tell us when you bought it.</p></details>
-<details><summary>No ad is available to unlock a case.</summary><p>Ads need an internet connection and are not always available. Check your connection and try again in a few minutes. Each case in the 007–015 group needs 3 ads; your progress (for example 1/3) is saved. You must watch the ad to the end for it to count.</p></details>
+<details><summary>No ad is available to unlock a case.</summary><p>Ads need an internet connection and are not always available. Check your connection and try again in a few minutes. Each case in the ad group (007–015 and 037) needs 3 ads; your progress (for example 1/3) is saved. You must watch the ad to the end for it to count.</p></details>
 <details><summary>Why does the game ask about “tracking”?</summary><p>That is Apple's required prompt before ads can use the device advertising identifier. You may decline: ads still appear but are not personalized, and you can play normally. See the <a href="privacy.html">Privacy Policy</a>.</p></details>
 <details><summary>Where is my progress stored? Is it lost if I delete the game?</summary><p>Progress is stored on your device and is not synced to a server (only per-case scores are sent if you turn on the online ranking). Deleting the game removes it. Purchases can be restored with “Restore purchases”; per-case progress cannot.</p></details>
 <details><summary>I want to replay a case from the start.</summary><p>Once the case file is closed, open its report screen and choose <strong>Play again</strong>.</p></details>

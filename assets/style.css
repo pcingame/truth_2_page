@@ -41,6 +41,12 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
 .hero .wrap>*{opacity:0;transform:translateY(18px);animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
 .hero .wrap>:nth-child(2){animation-delay:.12s}.hero .wrap>:nth-child(3){animation-delay:.24s}.hero .wrap>:nth-child(4){animation-delay:.36s}
 @keyframes up{to{opacity:1;transform:none}}
+.hero .wrap>:nth-child(5){animation-delay:.48s}
+.stats{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;padding:0;margin:0 0 22px;color:var(--muted);font-size:14px}
+.stats b{color:var(--amber);font-size:17px;margin-right:4px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.actions .soon{animation:pulse 2.6s 1.4s ease-in-out infinite}
+h2[id]{scroll-margin-top:76px}
 .soon{animation:up .8s .36s forwards,pulse 2.6s 1.4s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(212,180,125,.12)}}
 .card{transition:transform .25s,border-color .25s,box-shadow .25s}
@@ -61,6 +67,6 @@ header.top .wrap{gap:6px 12px;padding-top:6px;padding-bottom:6px}
 nav{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:14px;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap}
 .brand{font-size:13px}.hero .light{display:none}.card{padding:16px}
-.btn,.soon{display:block;text-align:center}}
+.btn,.soon{display:block;text-align:center}.actions{display:grid}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .hero .wrap>*,.js .rv{opacity:1!important;transform:none!important}}
