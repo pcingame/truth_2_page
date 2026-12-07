@@ -36,7 +36,7 @@ header.top .wrap{display:flex;align-items:center;gap:18px;min-height:58px;flex-w
 .brand{font-weight:800;letter-spacing:.22em;font-size:14px;color:var(--ink);text-decoration:none;text-transform:uppercase}
 nav{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap;align-items:center}
 nav a{color:var(--muted);text-decoration:none;font-size:14px}nav a:hover,nav a[aria-current]{color:var(--amber)}
-nav .lang{border:1px solid var(--line);border-radius:3px;padding:2px 9px;font-size:12px;letter-spacing:.08em}
+nav .lang{border:1px solid var(--line);border-radius:3px;padding:4px 12px;font-size:12px;letter-spacing:.08em}
 .hero{position:relative;overflow:hidden;min-height:520px;display:flex;align-items:flex-end;background:#0b0f12}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,21,26,0) 20%,rgba(16,21,26,.85) 75%,#10151a)}
