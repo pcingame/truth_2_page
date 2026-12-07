@@ -200,10 +200,14 @@ def home(lang):
      feats=[('43 vụ án','Bối cảnh Việt Nam: tiệm ảnh, chợ đầu mối, nhà thờ họ, văn phòng quỹ hụi… từ nhập môn đến thử thách, kèm loạt vụ liên quan đến tâm linh mà mọi hiện tượng đều có lời giải hợp lý.'),
             ('Chơi offline','Không cần tài khoản, không cần mạng để chơi. Tiến trình lưu ngay trên máy.'),
             ('Công bằng','Mọi đáp án đều có thể suy ra từ chứng cứ. Gợi ý nhiều bước, bạn tự chọn khi nào mở.'),
+            ('Nhạc nền','Âm nhạc ambient riêng cho lúc điều tra và lúc đối chất, có công tắc tắt riêng, tôn trọng công tắc im lặng của iPhone.'),
+            ('Thư viện gọn gàng','Lọc vụ án theo “Chơi được ngay”, “Chưa khép” hay “Đã khép”; khép hồ sơ xong, game gợi ý vụ tiếp theo.'),
             ('Tiếng Việt và English','Chuyển ngôn ngữ ngay trong game.')] if vi else
            [('43 cases','Set in Vietnam: a photo studio, a wholesale market, a clan hall, a rotating-savings office… from beginner to challenge, plus a run of spiritual-themed cases where every apparent phenomenon has a rational explanation.'),
             ('Plays offline','No account and no internet needed to play. Progress is saved on your device.'),
             ('Fair play','Every answer can be deduced from the evidence. Hints come in steps and you choose when to open them.'),
+            ('Background music','Ambient music for investigating and a tenser track for confrontations, with its own switch, and it respects the iPhone silent switch.'),
+            ('A tidy library','Filter cases by “Playable now”, “Not closed” or “Closed”; once a file is closed, the game suggests the next case.'),
             ('Vietnamese and English','Switch language inside the game.')],
      cast='Những người bạn sẽ gặp' if vi else 'People you will meet',
      cast_note='Nhân chứng ở một số vụ án. Mỗi người đều có điều muốn nói, hoặc muốn giấu.' if vi else 'Witnesses from some of the cases. Each has something to say, or something to hide.',
@@ -252,7 +256,7 @@ def home(lang):
 <h2 id="how">{e(L['how'])}</h2>
 <ol class="steps">{steps}</ol>
 <h2>{e(L['feat'])}</h2>
-<div class="grid">{feats}</div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))">{feats}</div>
 <h2>{e(L['cast'])}</h2>
 <p class="muted">{e(L['cast_note'])}</p>
 <div class="cast">{cast}</div>
